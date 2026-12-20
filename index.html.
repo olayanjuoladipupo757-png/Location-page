@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Location Sharing</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 50px 20px;
+  background: #f5f5f5;
+}
+button {
+  padding: 15px 25px;
+  background: #1677ff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 17px;
+}
+a { display: block; margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<h2>Share Location</h2>
+<p>Tap below to voluntarily share your current location.</p>
+
+<button onclick="shareLocation()">Share Location</button>
+
+<p id="status"></p>
+<div id="result"></div>
+
+<script>
+function shareLocation() {
+  const status = document.getElementById("status");
+  const result = document.getElementById("result");
+
+  if (!navigator.geolocation) {
+    status.textContent = "Location is not supported.";
+    return;
+  }
+
+  status.textContent = "Requesting location permission...";
+
+  navigator.geolocation.getCurrentPosition(
+    position => {
+      const lat = position.coords.latitude;
+      const lon = position.coords.longitude;
+
+      status.textContent = "Location obtained.";
+
+      const link =
+        `https://www.google.com/maps?q=${lat},${lon}`;
+
+      result.innerHTML =
+        `<a href="${link}" target="_blank">
+        View location on Google Maps</a>`;
+    },
+    () => {
+      status.textContent =
+        "Location unavailable or permission denied.";
+    }
+  );
+}
+</script>
+
+</body>
+</html>
